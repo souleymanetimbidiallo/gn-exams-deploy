@@ -10,7 +10,14 @@ Prérequis : les dépôts `gn-exams-cee-2026`, `gn-exams-bepc-2026` et `gn-exams
 docker compose up -d --build      # ou : podman compose up -d --build
 ```
 
-Tunnel Cloudflare : public hostname `exams.souleymanediallo.dev` → service `http://<hôte>:8090`.
+Port : Caddy écoute sur `127.0.0.1:8090` par défaut (accessible au seul `cloudflared` local).
+Si ce port est pris, choisis-en un autre dans un fichier `.env` à côté du compose :
+
+```sh
+echo "EXAMS_PORT=8095" > .env
+```
+
+Tunnel Cloudflare : public hostname `exams.souleymanediallo.dev` → service `http://localhost:<EXAMS_PORT>`.
 
 Mise à jour d'une app : `git pull` dans son dépôt, puis `docker compose up -d --build <cee|bepc|bac>`.
 

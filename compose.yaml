@@ -1,5 +1,5 @@
 # GN Exams 2026: three Streamlit apps behind one Caddy, published as
-# exams.souleymanediallo.dev/{cee,bepc,bac}. Point the Cloudflare tunnel at http://<host>:8090.
+# exams.souleymanediallo.dev/{cee,bepc,bac}. Point the Cloudflare tunnel at http://localhost:$EXAMS_PORT (default 8090).
 services:
   cee:
     build: { context: ../gn-exams-cee-2026, dockerfile: ../deploy/Dockerfile, args: { BASE_PATH: cee } }
@@ -13,6 +13,6 @@ services:
   proxy:
     image: caddy:2-alpine
     volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro,z"]
-    ports: ["8090:80"]
+    ports: ["127.0.0.1:${EXAMS_PORT:-8090}:80"]
     depends_on: [cee, bepc, bac]
     restart: unless-stopped
