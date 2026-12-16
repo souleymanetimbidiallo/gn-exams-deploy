@@ -16,3 +16,11 @@ services:
     ports: ["127.0.0.1:${EXAMS_PORT:-8090}:80"]
     depends_on: [cee, bepc, bac]
     restart: unless-stopped
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    # Locally managed tunnel (cloudflared tunnel create gn-exams); TUNNEL_TOKEN comes from .env.
+    command: tunnel --no-autoupdate run --url http://proxy:80
+    environment: [TUNNEL_TOKEN]
+    profiles: [tunnel]
+    depends_on: [proxy]
+    restart: unless-stopped
