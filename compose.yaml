@@ -1,0 +1,18 @@
+# GN Exams 2026: three Streamlit apps behind one Caddy, published as
+# exams.souleymanediallo.dev/{cee,bepc,bac}. Point the Cloudflare tunnel at http://<host>:8090.
+services:
+  cee:
+    build: { context: ../gn-exams-cee-2026, dockerfile: ../deploy/Dockerfile, args: { BASE_PATH: cee } }
+    restart: unless-stopped
+  bepc:
+    build: { context: ../gn-exams-bepc-2026, dockerfile: ../deploy/Dockerfile, args: { BASE_PATH: bepc } }
+    restart: unless-stopped
+  bac:
+    build: { context: ../gn-exams-bac-2026, dockerfile: ../deploy/Dockerfile, args: { BASE_PATH: bac } }
+    restart: unless-stopped
+  proxy:
+    image: caddy:2-alpine
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro,z"]
+    ports: ["8090:80"]
+    depends_on: [cee, bepc, bac]
+    restart: unless-stopped

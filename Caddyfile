@@ -1,0 +1,15 @@
+:80 {
+	# Streamlit already serves under its base path, so no prefix stripping.
+	handle /cee* {
+		reverse_proxy cee:8501
+	}
+	handle /bepc* {
+		reverse_proxy bepc:8501
+	}
+	handle /bac* {
+		reverse_proxy bac:8501
+	}
+	handle {
+		redir https://souleymanediallo.dev/projets/gn-exams-2026 302
+	}
+}
